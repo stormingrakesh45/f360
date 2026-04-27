@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foresight 360 – F360 Investment Research Platform</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --white: #ffffff;
+      --off: #f7f5f2;
+      --soft: #f0ede8;
+      --orange: #e85d26;
+      --orange-dk: #c94e1a;
+      --orange-lt: #fff2ec;
+      --orange-mid: #fde0d0;
+      --text: #1e1e1e;
+      --text-mid: #555;
+      --text-muted: #999;
+      --border: #e5e1db;
+      --border-lt: #eeebe6;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: ' sans-serif';
+      background: var(--white);
+      color: var(--text);
+      overflow-x: hidden;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ─── NAVBAR ─────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      padding: 0 48px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      margin-right: 32px;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      height: 44px;
+      width: auto;
+    }
+
+    .logo-fallback {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .logo-text-wrap {
+      line-height: 1.2;
+    }
+
+    .logo-name {
+      font-family: 'sans-serif';
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+      display: block;
+    }
+
+    .logo-tag {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      list-style: none;
+      flex: 1;
+    }
+
+    .nav-links li a {
+      display: flex;
+      align-items: center;
+      height: 70px;
+      padding: 0 16px;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--text-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .nav-links li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 16px;
+      right: 16px;
+      height: 2px;
+      background: var(--orange);
+      transform: scaleX(0);
+      transition: transform 0.25s;
+    }
+
+    .nav-links li a:hover {
+      color: var(--text);
+    }
+
+    .nav-links li a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-links li a.active {
+      color: var(--orange);
+      font-weight: 500;
+    }
+
+    .nav-links li a.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      margin-left: 16px;
+      flex-shrink: 0;
+    }
+
+    .nav-search {
+      width: 180px;
+      height: 36px;
+      border: 1px solid var(--border);
+      background: var(--off);
+      padding: 0 12px;
+      font-size: 13px;
+      color: var(--text-mid);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .nav-search:focus {
+      border-color: var(--orange);
+      background: var(--white);
+    }
+
+    .nav-search::placeholder {
+      color: var(--text-muted);
+    }
+
+    .btn-search {
+      height: 36px;
+      padding: 0 18px;
+      background: var(--orange);
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      font-family: 'sans-serif';
+      transition: background 0.2s;
+    }
+
+    .btn-search:hover {
+      background: var(--orange-dk);
+    }
+
+    /* ─── HERO ────────────────────────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 52% 48%;
+      min-height: calc(100vh - 70px);
+    }
+
+    .hero-left {
+      padding: 80px 56px 80px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange-lt);
+      border: 1px solid rgba(232, 93, 38, 0.25);
+      padding: 7px 16px;
+      width: fit-content;
+      margin-bottom: 36px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--orange);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.3
+      }
+    }
+
+    .hero h1 {
+      font-family: 'sans-serif';
+      font-size: clamp(36px, 4.5vw, 60px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+
+    .hero h1 span {
+      color: var(--orange);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: 15.5px;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-bottom: 44px;
+      max-width: 480px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      background: var(--orange);
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 2px solid var(--orange);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-dk);
+      border-color: var(--orange-dk);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      background: transparent;
+      color: var(--orange);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 2px solid var(--orange);
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--orange-lt);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 0;
+    }
+
+    .hero-stat {
+      padding: 20px 28px;
+      border: 1px solid var(--border);
+      border-right: none;
+    }
+
+    .hero-stat:last-child {
+      border-right: 1px solid var(--border);
+    }
+
+    .hero-stat-num {
+      font-family: 'sans-serif';
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--orange);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ─── HERO RIGHT (dashboard card) ─────────── */
+    .hero-right {
+      background: var(--off);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border-lt) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-lt) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .dash-card {
+      position: relative;
+      z-index: 1;
+      background: var(--white);
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 8px 40px rgba(100, 60, 20, 0.08), 0 2px 8px rgba(100, 60, 20, 0.04);
+      border-radius: 2px;
+    }
+
+    .dash-card-header {
+      background: var(--orange);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dash-card-header-title {
+      font-family: 'sans-serif';
+      font-size: 13px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .dash-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .dd {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dd.r {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .dd.y {
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .dd.g {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .dash-body {
+      padding: 20px;
+    }
+
+    .dash-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .dash-mini {
+      flex: 1;
+      padding: 14px 12px;
+      background: var(--off);
+      border: 1px solid var(--border);
+    }
+
+    .dash-mini.hi {
+      background: var(--orange-lt);
+      border-color: rgba(232, 93, 38, 0.2);
+    }
+
+    .dm-label {
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .dash-mini.hi .dm-label {
+      color: var(--orange);
+    }
+
+    .dm-num {
+      font-family: 'sans-serif';
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .dash-mini.hi .dm-num {
+      color: var(--orange);
+    }
+
+    .dm-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .dash-bars-label {
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .dash-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 52px;
+      margin-bottom: 14px;
+    }
+
+    .db {
+      flex: 1;
+      background: var(--orange-mid);
+      border-radius: 1px;
+      transition: background 0.2s;
+    }
+
+    .db:hover {
+      background: var(--orange);
+    }
+
+    .db.on {
+      background: var(--orange);
+    }
+
+    .dash-list {
+      border: 1px solid var(--border);
+    }
+
+    .dl-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      font-size: 12px;
+      color: var(--text-mid);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dl-item:last-child {
+      border: none;
+    }
+
+    .dl-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .dl-name {
+      flex: 1;
+      padding: 0 10px;
+    }
+
+    .dl-date {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .dash-lock {
+      padding: 12px 14px;
+      background: var(--orange-lt);
+      border-top: 1px solid rgba(232, 93, 38, 0.15);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--orange);
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── SECTION TABS ────────────────────────── */
+    .section-tabs {
+      display: flex;
+      align-items: stretch;
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+      position: sticky;
+      top: 70px;
+      z-index: 100;
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .stab {
+      padding: 0 36px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .stab:hover {
+      color: var(--text);
+    }
+
+    .stab.active {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+      font-weight: 600;
+    }
+
+    .stab-mail {
+      margin-left: auto;
+      padding: 0 32px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'sans-serif';
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .stab-mail:hover {
+      background: var(--orange-dk);
+    }
+
+    /* ─── SECTIONS ────────────────────────────── */
+    section {
+      padding: 96px 56px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 60px;
+    }
+
+    .sec-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--orange);
+      margin-bottom: 12px;
+    }
+
+    .sec-title {
+      font-family: 'sans-serif';
+      font-size: clamp(26px, 3vw, 40px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .sec-numeral {
+      font-family: 'sans-serif';
+      font-size: 100px;
+      font-weight: 800;
+      color: var(--border);
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* ─── FEATURES ────────────────────────────── */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+    }
+
+    .feat-card {
+      padding: 44px 36px;
+      border-right: 1px solid var(--border);
+      position: relative;
+      transition: background 0.25s;
+    }
+
+    .feat-card:last-child {
+      border-right: none;
+    }
+
+    .feat-card:hover {
+      background: var(--off);
+    }
+
+    .feat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--orange);
+      transform: scaleX(0);
+      transition: transform 0.35s;
+      transform-origin: left;
+    }
+
+    .feat-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .feat-index {
+      font-family: 'sans-serif';
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--orange);
+      margin-bottom: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .feat-icon-box {
+      width: 48px;
+      height: 48px;
+      background: var(--orange-lt);
+      border: 1px solid rgba(232, 93, 38, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 22px;
+    }
+
+    .feat-card h3 {
+      font-family: 'sans-serif';
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .feat-card p {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.75;
+    }
+
+    .feat-arr {
+      position: absolute;
+      bottom: 36px;
+      right: 36px;
+      font-size: 18px;
+      color: var(--border);
+      transition: all 0.25s;
+    }
+
+    .feat-card:hover .feat-arr {
+      color: var(--orange);
+      transform: translate(3px, -3px);
+    }
+
+    /* ─── ADVANTAGES ──────────────────────────── */
+    .adv-section {
+      background: var(--orange-lt);
+      border-top: 1px solid rgba(232, 93, 38, 0.15);
+      border-bottom: 1px solid rgba(232, 93, 38, 0.15);
+    }
+
+    .adv-section .sec-label {
+      color: var(--orange-dk);
+    }
+
+    .adv-section .sec-title {
+      color: var(--text);
+    }
+
+    .adv-section .sec-numeral {
+      color: rgba(232, 93, 38, 0.12);
+    }
+
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .adv-card {
+      background: var(--white);
+      border: 1px solid rgba(232, 93, 38, 0.15);
+      padding: 40px 34px;
+      position: relative;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+
+    .adv-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(232, 93, 38, 0.1);
+      border-color: rgba(232, 93, 38, 0.35);
+    }
+
+    .adv-accent-bar {
+      width: 36px;
+      height: 3px;
+      background: var(--orange);
+      margin-bottom: 24px;
+    }
+
+    .adv-icon {
+      font-size: 32px;
+      margin-bottom: 18px;
+    }
+
+    .adv-card h3 {
+      font-family: 'sans-serif';
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .adv-card p {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.75;
+    }
+
+    /* ─── PREVIEW ─────────────────────────────── */
+    .preview-section {
+      background: var(--soft);
+    }
+
+    .preview-section .sec-title {
+      color: var(--text);
+    }
+
+    .platform-frame {
+      border: 1px solid var(--border);
+      background: var(--white);
+      box-shadow: 0 16px 64px rgba(100, 60, 20, 0.07);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .pf-bar {
+      background: var(--off);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pf-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .pf-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .pf-dot.r {
+      background: #ff5f57;
+    }
+
+    .pf-dot.y {
+      background: #ffbd2e;
+    }
+
+    .pf-dot.g {
+      background: #28ca41;
+    }
+
+    .pf-url {
+      flex: 1;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .pf-topnav {
+      display: flex;
+      gap: 0;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+      overflow-x: auto;
+    }
+
+    .pf-nav-item {
+      padding: 13px 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .pf-nav-item.active {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+      font-weight: 600;
+    }
+
+    .pf-nav-item:hover {
+      color: var(--text);
+    }
+
+    .pf-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .pf-panel {
+      padding: 24px;
+      border-right: 1px solid var(--border);
+    }
+
+    .pf-panel:last-child {
+      border: none;
+    }
+
+    .pf-panel-title {
+      font-family: 'sans-serif';
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .treemap-vis {
+      height: 155px;
+      display: grid;
+      grid-template-columns: 2fr 1.1fr;
+      gap: 2px;
+      margin-bottom: 12px;
+    }
+
+    .tv-main {
+      background: var(--orange);
+      display: flex;
+      align-items: flex-end;
+      padding: 10px;
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .tv-side {
+      display: grid;
+      grid-template-rows: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .tv-s1 {
+      background: #d04f1f;
+    }
+
+    .tv-s2 {
+      background: #b03e10;
+    }
+
+    .tv-s3 {
+      background: #8a2e06;
+    }
+
+    .tm-key {
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .report-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border-lt);
+      font-size: 12.5px;
+    }
+
+    .report-row:last-of-type {
+      border: none;
+    }
+
+    .rr-name {
+      color: var(--text-mid);
+      max-width: 230px;
+      line-height: 1.45;
+    }
+
+    .rr-date {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      margin-left: 12px;
+    }
+
+    .pf-lock {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px;
+      background: var(--orange-lt);
+      border-top: 1px solid rgba(232, 93, 38, 0.15);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--orange);
+      letter-spacing: 0.06em;
+    }
+
+    .preview-cta {
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    /* ─── CTA BAND ────────────────────────────── */
+    .cta-band {
+      background: var(--orange);
+      padding: 80px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-band::before {
+      content: 'F360';
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'sans-serif';
+      font-size: 180px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.07);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .cta-band h2 {
+      font-family: 'sans-serif';
+      font-size: clamp(24px, 2.8vw, 38px);
+      font-weight: 700;
+      color: white;
+      line-height: 1.2;
+    }
+
+    .cta-band p {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 15px;
+      margin-top: 10px;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 15px 36px;
+      background: white;
+      color: var(--orange);
+      font-family: 'sans-serif';
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 2px solid white;
+      transition: all 0.2s;
+    }
+
+    .btn-white:hover {
+      background: transparent;
+      color: white;
+    }
+
+    /* ─── CONNECT ─────────────────────────────── */
+    .connect {
+      background: var(--off);
+      border-top: 1px solid var(--border);
+    }
+
+    .connect-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .connect-left h3 {
+      font-family: 'sans-serif';
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .connect-left p {
+      font-size: 14.5px;
+      color: var(--text-mid);
+      max-width: 400px;
+      line-height: 1.75;
+    }
+
+    .connect-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .connect-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 24px;
+      min-width: 300px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .connect-link:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      background: var(--orange-lt);
+    }
+
+    .cl-icon {
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .cl-arr {
+      margin-left: auto;
+      font-size: 16px;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .connect-link:hover .cl-arr {
+      color: var(--orange);
+      transform: translate(3px, -3px);
+    }
+
+    /* ─── ANIMATIONS ──────────────────────────── */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-badge {
+      animation: fadeUp 0.6s 0.1s both;
+    }
+
+    .hero h1 {
+      animation: fadeUp 0.6s 0.22s both;
+    }
+
+    .hero-sub {
+      animation: fadeUp 0.6s 0.34s both;
+    }
+
+    .hero-btns {
+      animation: fadeUp 0.6s 0.46s both;
+    }
+
+    .hero-stats {
+      animation: fadeUp 0.6s 0.58s both;
+    }
+
+    .dash-card {
+      animation: fadeUp 0.7s 0.35s both;
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-right {
+        display: none;
+      }
+
+      .feat-grid,
+      .adv-grid,
+      .pf-body {
+        grid-template-columns: 1fr;
+      }
+
+      .feat-card {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .pf-panel {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .cta-band {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .connect-inner {
+        flex-direction: column;
+      }
+
+      nav {
+        padding: 0 24px;
+      }
+
+      section {
+        padding: 64px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="logo" href="#">
+      <div class="logo-fallback">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" stroke="white" stroke-width="1.5" />
+            <path d="M8 12h8M12 8l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="logo-text-wrap">
+          <span class="logo-name">Foresight Analytics</span>
+          <span class="logo-tag">Illuminating Investment Decisions</span>
+        </div>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Clients</a></li>
+      <li><a href="#">Insights</a></li>
+      <li><a href="#">Foresight Factors</a></li>
+      <li><a href="#" class="active">Foresight 360</a></li>
+      <li><a href="#">Foresight Digital</a></li>
+      <li><a href="#">Portfolio Tool</a></li>
+      <li><a href="#">Yield Report</a></li>
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <input class="nav-search" type="text" placeholder="Search Here ….">
+      <button class="btn-search">Search</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0;">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        F360 Investment Research Platform
+      </div>
+
+      <h1>
+        Unlock Your Investment Edge
+        <span>with F360</span>
+      </h1>
+
+      <p class="hero-sub">
+        Explore premium content including Fund Ratings, Manager &amp; Thematic Research,
+        Asset Allocation, Interactive Chart Packs, Tools &amp; Analytics — all in one powerful platform.
+      </p>
+
+      <div class="hero-btns">
+        <a href="https://f360.foresight-analytics.com/auth/login" target="_blank" rel="noopener noreferrer"
+          class="btn-primary">Explore Foresight 360 Now ↗</a>
+        <a href="https://f360.foresight-analytics.com/auth/login" target="_blank" rel="noopener noreferrer"
+          class="btn-secondary">Login Now →</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">302+</div>
+          <div class="hero-stat-label">ETFs</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">286</div>
+          <div class="hero-stat-label">Funds</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">92</div>
+          <div class="hero-stat-label">LICs</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">54</div>
+          <div class="hero-stat-label">Chart Packs</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="dash-card">
+        <div class="dash-card-header">
+          <div class="dash-dots">
+            <div class="dd r"></div>
+            <div class="dd y"></div>
+            <div class="dd g"></div>
+          </div>
+          <div class="dash-card-header-title">F360 Dashboard</div>
+        </div>
+        <div class="dash-body">
+          <div class="dash-row">
+            <div class="dash-mini hi">
+              <div class="dm-label">ETF Reports</div>
+              <div class="dm-num">302</div>
+              <div class="dm-sub">+12 this month</div>
+            </div>
+            <div class="dash-mini">
+              <div class="dm-label">Fund Ratings</div>
+              <div class="dm-num">286</div>
+              <div class="dm-sub">Active</div>
+            </div>
+            <div class="dash-mini">
+              <div class="dm-label">LIC Reports</div>
+              <div class="dm-num">92</div>
+              <div class="dm-sub">Updated</div>
+            </div>
+          </div>
+
+          <div class="dash-bars-label">Activity</div>
+          <div class="dash-bars">
+            <div class="db" style="height:40%"></div>
+            <div class="db" style="height:62%"></div>
+            <div class="db on" style="height:88%"></div>
+            <div class="db" style="height:52%"></div>
+            <div class="db" style="height:74%"></div>
+            <div class="db" style="height:44%"></div>
+            <div class="db" style="height:78%"></div>
+          </div>
+
+          <div class="dash-list">
+            <div class="dl-item">
+              <div class="dl-dot"></div>
+              <div class="dl-name">RMBL Mortgage Income Report</div>
+              <div class="dl-date">01/08/2024</div>
+            </div>
+            <div class="dl-item">
+              <div class="dl-dot"></div>
+              <div class="dl-name">YieldReport Weekly — Jun 2025</div>
+              <div class="dl-date">10/06/2025</div>
+            </div>
+          </div>
+          <div class="dash-lock">🔒 Premium Content — Get Full Access</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION TABS -->
+  <div class="section-tabs">
+    <a href="#features" class="stab active">Foresight 360 Features</a>
+    <a href="#advantages" class="stab">Foresight 360 Advantages</a>
+    <a href="#preview" class="stab">Foresight 360 Preview</a>
+    <a href="mailto:info@foresight-analytics.com" target="_blank" rel="noopener noreferrer" class="stab-mail">Join Mail
+      List ✉</a>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">Platform Capabilities</div>
+        <div class="sec-title">Foresight 360 Features</div>
+      </div>
+      <div class="sec-numeral">01</div>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-index">01 —</div>
+        <div class="feat-icon-box">📊</div>
+        <h3>Evidence-based Approach</h3>
+        <p>Built on rigorous analytics and peer-reviewed research, our approach delivers reliable, unbiased investment
+          intelligence you can trust.</p>
+        <div class="feat-arr">↗</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-index">02 —</div>
+        <div class="feat-icon-box">⚡</div>
+        <h3>All-in-One Analytics Suite</h3>
+        <p>A seamlessly integrated toolkit for trade, performance, portfolio, and quantitative analysis — built to power
+          your entire investment research workflow.</p>
+        <div class="feat-arr">↗</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-index">03 —</div>
+        <div class="feat-icon-box">🏛</div>
+        <h3>Trusted by Industry Leaders</h3>
+        <p>Thousands of institutional investors, asset managers, and financial professionals worldwide rely on F360 for
+          critical, data-driven decisions.</p>
+        <div class="feat-arr">↗</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVANTAGES -->
+  <section id="advantages" class="adv-section">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">Why Choose F360</div>
+        <div class="sec-title">Foresight 360 Advantages</div>
+      </div>
+      <div class="sec-numeral">02</div>
+    </div>
+    <div class="adv-grid">
+      <div class="adv-card">
+        <div class="adv-accent-bar"></div>
+        <div class="adv-icon">✅</div>
+        <h3>Enhanced Decision Analytics</h3>
+        <p>Leverage comprehensive data analytics and evidence-based insights to make more informed, strategic investment
+          decisions with greater certainty.</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-accent-bar"></div>
+        <div class="adv-icon">⚡</div>
+        <h3>Streamlined Research Workflow</h3>
+        <p>Consolidate multiple analysis tools into one platform, reducing time spent switching between systems while
+          improving research productivity.</p>
+      </div>
+      <div class="adv-card">
+        <div class="adv-accent-bar"></div>
+        <div class="adv-icon">🏆</div>
+        <h3>Competitive Investment and Market Intelligence</h3>
+        <p>Access institutional-grade research, comprehensive ratings, and market insights that give you an advantage
+          over competitors using basic analytical tools.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVIEW -->
+  <section id="preview" class="preview-section">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label">Platform Preview</div>
+        <div class="sec-title">Foresight 360 Preview</div>
+      </div>
+      <div class="sec-numeral">03</div>
+    </div>
+
+    <div class="platform-frame">
+      <div class="pf-bar">
+        <div class="pf-dots">
+          <div class="pf-dot r"></div>
+          <div class="pf-dot y"></div>
+          <div class="pf-dot g"></div>
+        </div>
+        <div class="pf-url">F360 — Foresight Research &amp; Analytics Platform · Ask for support</div>
+      </div>
+      <div class="pf-topnav">
+        <div class="pf-nav-item active">Home</div>
+        <div class="pf-nav-item">Policies</div>
+        <div class="pf-nav-item">Research &amp; Analysis</div>
+        <div class="pf-nav-item">Data Analytics</div>
+      </div>
+      <div class="pf-body">
+        <div class="pf-panel">
+          <div class="pf-panel-title">Report Categories</div>
+          <div class="treemap-vis">
+            <div class="tv-main">ETFs (302)</div>
+            <div class="tv-side">
+              <div class="tv-s1"></div>
+              <div class="tv-s2"></div>
+              <div class="tv-s3"></div>
+            </div>
+          </div>
+          <div class="tm-key">
+            ETFs (302) &nbsp;·&nbsp; Funds (286) &nbsp;·&nbsp; LICs (92)<br>
+            Chart Packs (54) &nbsp;·&nbsp; Thematic Research (63) &nbsp;·&nbsp; Asset Allocation (42)
+          </div>
+        </div>
+        <div class="pf-panel">
+          <div class="pf-panel-title">Recent Activities</div>
+          <div class="report-row">
+            <span class="rr-name">RMBL Mortgage Income Investment Scheme Ratings Report</span>
+            <span class="rr-date">01/08/2024</span>
+          </div>
+          <div class="report-row">
+            <span class="rr-name">YieldReport Weekly Ended 6th June 2025</span>
+            <span class="rr-date">10/06/2025</span>
+          </div>
+          <div class="report-row" style="opacity:0.4;">
+            <span class="rr-name">F. Aviva Core Income Fund — 22/7/2025</span>
+            <span class="rr-date">26/06/2025</span>
+          </div>
+          <div class="pf-lock">🔒 Premium Content — Subscribe for Full Access</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-cta">
+      <a href="https://f360.foresight-analytics.com/auth/register" target="_blank" rel="noopener noreferrer"
+        class="btn-primary" style="font-size:15px; padding:15px 40px;">Get Full Access Now ↗</a>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="cta-band">
+    <div>
+      <h2>Ready to Illuminate Your<br>Investment Decisions?</h2>
+      <p>Join thousands of institutional investors and financial professionals on F360.</p>
+    </div>
+    <a href="https://f360.foresight-analytics.com/auth/register" target="_blank" rel="noopener noreferrer"
+      class="btn-white">Get Full Access Now →</a>
+  </div>
+
+  <!-- CONNECT -->
+  <section class="connect">
+    <div class="connect-inner">
+      <div class="connect-left">
+        <h3>Let's Connect</h3>
+        <p>We invite you to explore our research platform and reach out for further insights, collaboration or
+          questions. We're here to help.</p>
+      </div>
+      <div class="connect-links">
+        <a href="tel:+61408266713" target="_blank" rel="noopener noreferrer" class="connect-link">
+          <span class="cl-icon">📞</span>
+          Call +61408266713
+          <span class="cl-arr">↗</span>
+        </a>
+        <a href="mailto:info@foresight-analytics.com" target="_blank" rel="noopener noreferrer" class="connect-link">
+          <span class="cl-icon">✉</span>
+          Email info@foresight-analytics.com
+          <span class="cl-arr">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</body>
+
+</html>
